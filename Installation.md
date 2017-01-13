@@ -1,7 +1,18 @@
 To install on Ubuntu server:
 
 ```bash
+
 sudo apt-get install apache2 tomcat7 git libreoffice
+
+# dropbox
+sudo apt-get install python-minimal
+cd ~ && wget -O - "https://www.dropbox.com/download?plat=lnx.x86_64" | tar xzf -
+# following command provides a nonce URI to connect up to a dropbox account via a browser,
+# waits for connection
+~/.dropbox-dist/dropboxd
+cd ~ && wget --output-document=dropbox.py https://www.dropbox.com/download?dl=packages/dropbox.py && chmod a+x dropbox.py
+
+
 sudo mkdir /usr/src/VMCP-upconversion
 sudo chown tomcat7:tomcat7 /usr/src/VMCP-upconversion/
 sudo -u tomcat7 git clone https://github.com/Conal-Tuohy/VMCP-upconversion.git /usr/src/VMCP-upconversion
