@@ -27,6 +27,6 @@ sudo -u tomcat7 git clone https://github.com/Conal-Tuohy/VMCP-upconversion.git /
 sudo mkdir /usr/src/xtf
 sudo chown tomcat7:tomcat7 /usr/src/xtf/
 sudo -u tomcat7 git clone https://github.com/Conal-Tuohy/xtf.git /usr/src/xtf
-cd /usr/src/xtf
+cd /usr/src/xtf/WEB-INF
 sudo -u tomcat7 ant
 ```
