@@ -29,4 +29,42 @@ sudo chown tomcat7:tomcat7 /usr/src/xtf/
 sudo -u tomcat7 git clone https://github.com/Conal-Tuohy/xtf.git /usr/src/xtf
 cd /usr/src/xtf/WEB-INF
 sudo -u tomcat7 ant
+
+sudo a2enmod proxy_http
+```
+
+edit /etc/apache2/sites-enabled/000-default.conf
+```
+<VirtualHost *:80>
+        ServerName vmcp.conaltuohy.com
+
+        ServerAdmin webmaster@localhost
+        DocumentRoot /var/www/html
+
+        # Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
+        # error, crit, alert, emerg.
+        # It is also possible to configure the loglevel for particular
+        # modules, e.g.
+        #LogLevel info ssl:warn
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+        #Include conf-available/serve-cgi-bin.conf
+<LocationMatch "^/+$">
+    Options -Indexes
+    ErrorDocument 403 /error/noindex.html
+</LocationMatch>
+Alias "/tei" "/usr/src/xtf/data/tei"
+Alias "/odt" "/usr/src/VMCP-upconversion/odt"
+<Location "/tei">
+        Options +Indexes
+        IndexOptions XHTML
+</Location>
+<Location "/odt">
+        Options +Indexes
+</Location>
+ProxyPass "/xtf/" "http://localhost:8080/xtf/"
+ProxyPassReverse "/xtf/" "http://localhost:8080/xtf/"
+</VirtualHost>
+
 ```
