@@ -68,3 +68,41 @@ ProxyPassReverse "/xtf/" "http://localhost:8080/xtf/"
 </VirtualHost>
 
 ```
+
+Script for nightly updates:
+
+```bash
+echo `date`: Conversion starting ...
+python ./dropbox.py start
+echo `date`: Waiting for Dropbox sync to complete ...
+until [ "$status" = "Up to date" ]; do 
+	status=`python ./dropbox.py status`
+	if [ "$status" != "$lastStatus" ]; then
+		echo $status
+		lastStatus=$status
+	fi
+done
+echo `date`: Dropbox sync has finished.
+python ./dropbox.py stop
+echo `date`: Listing Word documents ...
+# generate conversion script
+sudo java -jar /usr/share/xmlcalabash-1.1.15-97/xmlcalabash-1.1.15-97.jar /usr/src/VMCP-upconversion/xproc/convert.xpl input-root-folder="/home/ubuntu/Dropbox/Rod shared/Mueller letters" output-root-folder=/usr/src/VMCP-upconversion/odt output-shell-script=/home/ubuntu/convert-all.sh
+sudo chmod a+x convert-all.sh
+sudo ./convert-all.sh
+#rm convert-all.sh
+echo `date`: Purging existing TEI documents
+sudo rm -r -f /usr/src/xtf/data/tei
+echo `date`: Converting OpenDocument files to TEI format ...
+sudo java -jar /usr/share/xmlcalabash-1.1.15-97/xmlcalabash-1.1.15-97.jar /usr/src/VMCP-upconversion/xproc/upconvert.xpl input-directory=/usr/src/VMCP-upconversion/odt output-directory=/usr/src/xtf/data/tei
+echo `date`: Rebuilding XTF index ...
+sudo -u tomcat7 /usr/src/xtf/bin/textIndexer -clean -index default
+echo `date`: Restarting Tomcat webserver ...
+sudo service tomcat7 restart
+service tomcat7 status
+echo `date`: Conversion finished.
+```
+
+This script is run with the following crontab:
+```
+  0 18    *   *   *   sudo /home/ubuntu/convert.sh > /var/www/html/conversion-log.txt 2>&1
+```
