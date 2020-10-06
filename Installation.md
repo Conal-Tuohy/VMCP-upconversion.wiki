@@ -2,9 +2,11 @@ To install on Ubuntu server:
 
 ```bash
 
+# TODO could use a later tomcat and jdk
 sudo apt-get install apache2 tomcat7 git libreoffice unzip ant openjdk-8-jdk
 
 # dropbox
+# TODO check that this still works since it's a few years old
 sudo apt-get install python-minimal
 cd ~ && wget -O - "https://www.dropbox.com/download?plat=lnx.x86_64" | tar xzf -
 # following command provides a nonce URI to connect up to a dropbox account via a browser,
@@ -13,6 +15,7 @@ cd ~ && wget -O - "https://www.dropbox.com/download?plat=lnx.x86_64" | tar xzf -
 cd ~ && wget --output-document=dropbox.py https://www.dropbox.com/download?dl=packages/dropbox.py && chmod a+x dropbox.py
 
 # xmlcalabash
+# TODO use latest Calabash
 wget --output-document=xmlcalabash.zip https://github.com/ndw/xmlcalabash1/releases/download/1.1.15-97/xmlcalabash-1.1.15-97.zip
 sudo unzip xmlcalabash.zip -d /usr/share/
 # test 
@@ -34,6 +37,7 @@ sudo a2enmod proxy_http
 ```
 
 edit /etc/apache2/sites-enabled/000-default.conf
+# TODO set the ServerName below to an appropriate domain name
 ```
 <VirtualHost *:80>
         ServerName vmcp.conaltuohy.com
