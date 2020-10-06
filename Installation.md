@@ -37,7 +37,7 @@ sudo a2enmod proxy_http
 ```
 
 edit /etc/apache2/sites-enabled/000-default.conf
-# TODO set the ServerName below to an appropriate domain name
+TODO set the ServerName below to an appropriate domain name
 ```
 <VirtualHost *:80>
         ServerName vmcp.conaltuohy.com
@@ -97,6 +97,7 @@ sudo ./convert-all.sh
 echo `date`: Purging existing TEI documents
 sudo rm -r -f /usr/src/xtf/data/tei
 echo `date`: Converting OpenDocument files to TEI format ...
+# TODO update the path below to reflect the version of calabash in use
 sudo java -jar /usr/share/xmlcalabash-1.1.15-97/xmlcalabash-1.1.15-97.jar /usr/src/VMCP-upconversion/xproc/upconvert.xpl input-directory=/usr/src/VMCP-upconversion/odt output-directory=/usr/src/xtf/data/tei
 echo `date`: Rebuilding XTF index ...
 sudo -u tomcat7 /usr/src/xtf/bin/textIndexer -clean -index default
